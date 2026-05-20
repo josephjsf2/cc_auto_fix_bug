@@ -56,6 +56,7 @@ def test_process_issue_happy_path(monkeypatch):
     assert ("claim", 1) in events
     assert ("done", 1) in events
     assert ("failed", 1) not in events
+    assert ("cleanup", "project-a") in events  # workspace always cleaned up
 
 
 def test_process_issue_marks_failed_when_gate_fails(monkeypatch):
@@ -90,6 +91,7 @@ def test_process_issue_releases_wip_on_transient_error(monkeypatch):
     assert ("release", 1) in events
     assert ("failed", 1) not in events
     assert ("done", 1) not in events
+    assert ("cleanup", "project-a") in events  # cleanup runs even on failure
 
 
 def test_process_issue_dry_run_makes_no_mutations(monkeypatch):

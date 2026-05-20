@@ -21,13 +21,16 @@ def run_tests(
 ) -> GateResult:
     """Run the repo's test command independently of claude. This result is authoritative.
 
-    A ``timeout`` (seconds) caps a hanging test suite; on expiry shell.run raises
-    ShellTimeout, which the orchestrator treats as a terminal failure for the issue.
+    A ``timeout`` (seconds) caps a hanging test suite; on expiry the test command
+    is reported as a failed gate (the issue is then marked failed by the orchestrator).
     """
-    result = shell.run(
-        ["bash", "-c", repo_config.test_command],
-        cwd=workspace_path,
-        timeout=timeout,
-    )
+    try:
+        result = shell.run(
+            ["bash", "-c", repo_config.test_command],
+            cwd=workspace_path,
+            timeout=timeout,
+        )
+    except shell.ShellTimeout as exc:
+        return GateResult(passed=False, output=f"test command timed out: {exc}")
     output = f"{result.stdout}\n{result.stderr}".strip()
     return GateResult(passed=result.ok, output=output)

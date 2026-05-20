@@ -28,9 +28,11 @@ def prepare(
     if path.exists():
         shutil.rmtree(path)
 
+    # Full clone (not shallow): a fix branch pushed from a shallow clone can be
+    # rejected with "shallow update not allowed" on repos with deep history.
     clone = shell.run([
         "gh", "repo", "clone", repo_config.slug, str(path),
-        "--", "--branch", repo_config.default_branch, "--depth", "50",
+        "--", "--branch", repo_config.default_branch,
     ])
     if not clone.ok:
         raise shell.TransientError(

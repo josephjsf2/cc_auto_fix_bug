@@ -43,3 +43,13 @@ def test_run_tests_invokes_the_repo_test_command(tmp_path, monkeypatch):
     assert captured["args"] == ["bash", "-c", "npm test"]
     assert captured["cwd"] == tmp_path
     assert captured["timeout"] == 600
+
+
+def test_run_tests_treats_timeout_as_failure(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise shell.ShellTimeout("timed out after 1s")
+
+    monkeypatch.setattr(shell, "run", boom)
+    result = gate.run_tests(_repo(), tmp_path, timeout=1)
+    assert result.passed is False
+    assert "timed out" in result.output
