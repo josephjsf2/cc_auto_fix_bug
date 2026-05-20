@@ -1,0 +1,9 @@
+repos:
+  project-a:
+    clone_url: https://github.com/org/project-a.git
+    default_branch: main
+    test_command: "npm test"
+  project-b:
+    clone_url: https://github.com/org/project-b.git
+    default_branch: develop
+    test_command: "./gradlew test"

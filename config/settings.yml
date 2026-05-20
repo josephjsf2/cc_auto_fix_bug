@@ -1,0 +1,9 @@
+unified_repo: org/issues
+bug_label: bug
+poll_interval_seconds: 300
+claude_timeout_seconds: 1200
+stale_wip_minutes: 60
+labels:
+  wip: auto-fix:wip
+  done: auto-fix:done
+  failed: auto-fix:failed
